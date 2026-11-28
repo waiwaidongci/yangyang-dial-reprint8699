@@ -1,5 +1,7 @@
 """Input columns and settings shared by the domain and the application."""
 
+from .sampling import SAMPLING_SETTINGS
+
 COLUMNS = ("id", "batch_id", "split", "plate_code", "ink_code", "reprint")
 FEATURES = ("plate_code", "ink_code")
 FIELDS = {
@@ -30,6 +32,14 @@ SPEC = {
     "limitation": "留出对照仅反映本次已留批次。少量返印和回退样本会影响结果，新类别需由印刷班核对。",
     "dataset_name": "20261125-字盘首件交班.csv",
     "recommendation": "先核对新印版和新油墨，再按印版编码复核达到优先线的待检首件。",
+    "sampling": {
+        "settings": SAMPLING_SETTINGS,
+        "confidence": 0.95,
+        "estimator": "全班编码均值 + 抽中件平均残差（实测 − 编码）",
+        "order": "开抽前锁定印版编码，按等概率不放回抽取全件顺序",
+        "seal": "按抽检顺序逐件累计，区间首次不大于封存宽度即定格；全检才停则报实际返印率",
+        "recovery": "乱序、并发或中断恢复均沿用原顺序与首个达标位置；封存后回执仅作凭据",
+    },
 }
 
 
